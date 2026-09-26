@@ -1,0 +1,40 @@
+name: hibp-check
+
+on:
+  schedule:
+    - cron: "0 8 * * 1" # her Pazartesi 08:00 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write # state.json'u geri commitlemek için
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run HIBP check
+        env:
+          HIBP_API_KEY: ${{ secrets.HIBP_API_KEY }}
+          MONITORED_EMAILS: ${{ secrets.MONITORED_EMAILS }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          NOTIFY_EMAIL_TO: ${{ secrets.NOTIFY_EMAIL_TO }}
+        run: python3 scripts/hibp_check.py
+
+      - name: Commit updated state
+        run: |
+          git config user.name "sentinel-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state.json
+          git diff --staged --quiet || git commit -m "chore: update breach state"
+          git push
