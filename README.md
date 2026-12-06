@@ -1,6 +1,10 @@
 # sentinel
 
+> **English:** sentinel is a personal security-monitoring toolkit: full-history secret scanning (gitleaks) across all of your GitHub repositories, plus breach tracking for your email addresses via HaveIBeenPwned.
+
 Kişisel güvenlik izleme sistemi: GitHub repolarında secret sızıntısı taraması + e-posta veri sızıntısı (breach) takibi.
+
+> ⚠️ **Public repo notu:** HIBP izleme sonuçları Actions loglarında ve `state.json`'da görünür. Gerçek e-posta adreslerinle izlemeyi açacaksan bu repoyu **private fork** olarak çalıştır; Bu repoda `hibp-check` workflow'u bilerek **devre dışı** bırakılmıştır (Actions → hibp-check → Enable workflow ile fork'unda aç).
 
 ## 1. GitHub secret taraması (gitleaks)
 
@@ -34,7 +38,7 @@ Sonuçlar `state.json`'da tutulur; her çalıştırmada sadece **yeni** sızınt
 2. Bu repoyu **private** olarak GitHub'a push edin.
 3. Repo Settings → Secrets and variables → Actions altında şu secret'ları ekleyin:
    - `HIBP_API_KEY` — HIBP API anahtarınız
-   - `MONITORED_EMAILS` — virgülle ayrılmış e-posta listesi (örn. `aliozarslanse@gmail.com`)
+   - `MONITORED_EMAILS` — virgülle ayrılmış e-posta listesi (örn. `you@example.com`)
    - Bildirim için **en az birini** ayarlayın:
      - Telegram: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` ([@BotFather](https://t.me/BotFather) ile bot oluşturup
        chat_id'nizi `https://api.telegram.org/bot<token>/getUpdates` üzerinden öğrenebilirsiniz)
